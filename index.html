@@ -18,6 +18,7 @@
   header img { width:42px; height:42px; }
   header b { font-size:20px; letter-spacing:.5px; }
   header b span { color:var(--pink); }
+  .beta { font-style:normal; font-weight:900; font-size:13px; color:#1a1033; background:var(--yel); padding:4px 10px; border-radius:8px; letter-spacing:1px; }
   .aviso { display:none; margin:8px 0 0; padding:16px 20px; border-radius:14px; background:linear-gradient(90deg,rgba(255,210,30,.18),rgba(255,60,200,.18));
            border:2px solid var(--yel); align-items:center; gap:16px; flex-wrap:wrap; }
   .aviso.on { display:flex; }
@@ -59,7 +60,7 @@
 </head>
 <body>
 <div class="wrap">
-  <header><img src="icone.png" alt=""><b>CORTADOR <span>PLAY</span></b></header>
+  <header><img src="icone.png" alt=""><b>CORTADOR <span>PLAY</span></b><i class="beta">BETA</i></header>
 
   <div class="aviso" id="aviso">
     <p>🔔 <b>Tem uma versão nova!</b> Você está na <span id="vUser"></span> e já saiu a <b id="vNova"></b>.</p>
@@ -104,7 +105,7 @@
     <div class="card"><h3>Abra o instalador</h3><p>Clique em <b>Avançar → Instalar</b>. O atalho aparece na Área de Trabalho.</p></div>
     <div class="card"><h3>Corte!</h3><p>Escolha um vídeo, gere a lista de cortes e salve.</p></div>
   </div>
-  <div class="nota">⚠️ Se o Windows mostrar <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações → Executar assim mesmo</b>. Isso aparece porque o app ainda não tem assinatura digital paga.</div>
+  <div class="nota">🧪 O Cortador Play está em <b>versão beta</b>: ainda recebe melhorias toda semana e pode ter algum bug. O app avisa quando sair atualização.<br><br>⚠️ Se o Windows mostrar <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações → Executar assim mesmo</b>. Isso aparece porque o app ainda não tem assinatura digital paga.</div>
 
   <div class="final">
     <a class="btn" id="btnBaixar2" href="#">⬇ Baixar o Cortador Play</a>
@@ -135,8 +136,8 @@
     const a = (d.assets || []).find(x => x.name === ARQ);
     if (a) btns.forEach(b => b.href = a.browser_download_url);
     const mb = a ? ` • ${Math.round(a.size / 1048576)} MB` : "";
-    document.getElementById("info").textContent = `Versão ${v.replace(/^v/i, "")} • Windows 10 e 11 • grátis${mb}`;
-    document.getElementById("info2").textContent = `Versão ${v.replace(/^v/i, "")}${mb}`;
+    document.getElementById("info").textContent = `Versão ${v.replace(/^v/i, "")} beta • Windows 10 e 11 • grátis${mb}`;
+    document.getElementById("info2").textContent = `Versão ${v.replace(/^v/i, "")} beta${mb}`;
     // aviso de atualização: o app abre o site com ?versao=1.4
     const atual = new URLSearchParams(location.search).get("versao");
     if (atual && maior(v, atual)) {
