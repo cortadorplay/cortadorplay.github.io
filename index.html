@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cortador Play — cortes para Shorts, TikTok e Reels</title>
+<meta name="description" content="Transforme seus vídeos e lives em cortes verticais para Shorts, TikTok e Reels. Grátis para Windows.">
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { --bg:#0e0820; --card:#1a1033; --pink:#ff3cc8; --cyan:#00e6ff; --yel:#ffd21e; --txt:#ece6ff; --sub:#b4a6e0; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { background:var(--bg); }
+  body { min-height:100vh; font-family: "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--txt); line-height:1.5;
+         background-image: radial-gradient(circle at 15% 10%, rgba(255,60,200,.18), transparent 40%),
+                           radial-gradient(circle at 85% 30%, rgba(0,230,255,.14), transparent 40%); }
+  .wrap { max-width:1440px; margin:0 auto; padding:0 24px; }
+  header { padding:22px 0; display:flex; align-items:center; gap:12px; }
+  header img { width:42px; height:42px; }
+  header b { font-size:20px; letter-spacing:.5px; }
+  header b span { color:var(--pink); }
+  .aviso { display:none; margin:8px 0 0; padding:16px 20px; border-radius:14px; background:linear-gradient(90deg,rgba(255,210,30,.18),rgba(255,60,200,.18));
+           border:2px solid var(--yel); align-items:center; gap:16px; flex-wrap:wrap; }
+  .aviso.on { display:flex; }
+  .aviso p { flex:1; min-width:220px; font-size:17px; }
+  .hero { display:grid; grid-template-columns:1fr 1.15fr; gap:56px; align-items:center; padding:40px 0 30px; }
+  h1 { font-size:64px; line-height:1.05; font-weight:900; }
+  h1 em { font-style:normal; color:var(--pink); text-shadow:0 0 24px rgba(255,60,200,.6); }
+  .lead { color:var(--sub); font-size:19px; margin:18px 0 28px; }
+  .btn { display:inline-flex; align-items:center; gap:12px; padding:18px 30px; border-radius:16px; font-size:20px; font-weight:800;
+         color:#fff; text-decoration:none; background:var(--pink); box-shadow:0 0 30px rgba(255,60,200,.55); transition:transform .15s; }
+  .btn:hover { transform:translateY(-2px) scale(1.02); }
+  .btn.amarelo { background:var(--yel); color:#1a1033; box-shadow:0 0 24px rgba(255,210,30,.5); font-size:17px; padding:12px 22px; }
+  .info { margin-top:12px; color:var(--sub); font-size:14px; }
+  .tela { width:100%; border-radius:18px; border:3px solid var(--cyan); box-shadow:0 0 40px rgba(0,230,255,.35); }
+  h2 { font-size:32px; margin:50px 0 20px; text-align:center; }
+  h2 span { color:var(--cyan); }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .card { background:var(--card); border-radius:16px; padding:22px; border:1px solid rgba(255,255,255,.06); }
+  .card .ic { font-size:30px; }
+  .card h3 { margin:8px 0 6px; font-size:18px; }
+  .card p { color:var(--sub); font-size:15px; }
+  .formatos { display:block; max-width:980px; width:100%; margin:0 auto; border-radius:16px; }
+  .passos { counter-reset:p; display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .passos .card::before { counter-increment:p; content:counter(p); display:inline-grid; place-items:center; width:38px; height:38px; border-radius:50%;
+                          background:var(--pink); font-weight:900; margin-bottom:8px; }
+  .nota { margin-top:18px; padding:14px 18px; border-radius:12px; background:rgba(0,230,255,.08); border:1px solid rgba(0,230,255,.3); color:var(--sub); font-size:14px; }
+  .final { text-align:center; padding:50px 0 30px; }
+  footer { text-align:center; color:var(--sub); font-size:14px; padding:30px 0 40px; border-top:1px solid rgba(255,255,255,.06); margin-top:30px; }
+  footer a { color:var(--cyan); text-decoration:none; }
+  .celular { display:none; margin-top:14px; padding:14px 16px; border-radius:12px; background:rgba(255,210,30,.12); border:1px solid var(--yel); font-size:15px; }
+  .celular button { margin-top:10px; padding:10px 16px; border-radius:10px; border:0; background:var(--cyan); color:#120a24; font-weight:800; font-size:15px; }
+  body.mobile .celular { display:block; }
+  body.mobile #btnBaixar, body.mobile #btnBaixar2 { opacity:.55; }
+  @media (max-width:820px) { .hero { grid-template-columns:1fr; } h1 { font-size:40px; } .grid,.passos { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icone.png" alt=""><b>CORTADOR <span>PLAY</span></b></header>
+
+  <div class="aviso" id="aviso">
+    <p>🔔 <b>Tem uma versão nova!</b> Você está na <span id="vUser"></span> e já saiu a <b id="vNova"></b>.</p>
+    <a class="btn amarelo" id="btnAtualizar" href="#">⬇ Atualizar agora</a>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>Seus vídeos viram <em>cortes virais</em> em minutos</h1>
+      <p class="lead">Transforme gameplays, lives e vídeos do YouTube em cortes verticais prontos para <b>Shorts, TikTok e Reels</b>. Grátis.</p>
+      <a class="btn" id="btnBaixar" href="#">⬇ Baixar para Windows</a>
+      <div class="info" id="info">Windows 10 e 11 • grátis</div>
+      <div class="celular">📱 O Cortador Play é um programa para <b>computador com Windows</b>. Abra este site no seu PC para baixar.<br>
+        <button id="btnCompartilhar">🔗 Enviar o link para mim</button></div>
+    </div>
+    <img class="tela" src="tela.jpg" alt="Tela do Cortador Play">
+  </section>
+
+  <h2>O que ele <span>faz</span></h2>
+  <div class="grid">
+    <div class="card"><div class="ic">✂️</div><h3>Vídeo completo ou melhores momentos</h3><p>Divide o vídeo inteiro em partes, ou encontra sozinho os trechos mais agitados.</p></div>
+    <div class="card"><div class="ic">📷</div><h3>Webcam automática</h3><p>Acha a câmera no vídeo e coloca embaixo, com o vídeo inteiro em cima.</p></div>
+    <div class="card"><div class="ic">💬</div><h3>Legendas automáticas</h3><p>Legendas estilo TikTok, com a palavra falada destacada.</p></div>
+    <div class="card"><div class="ic">🔗</div><h3>Link do YouTube</h3><p>Cole o link de um vídeo ou live encerrada e corte direto.</p></div>
+    <div class="card"><div class="ic">▶️</div><h3>Prévia antes de salvar</h3><p>Assista cada corte dentro do app e salve só os que gostar.</p></div>
+    <div class="card"><div class="ic">🧑‍🎤</div><h3>Seu personagem</h3><p>Sem webcam? Coloque um personagem seu que fala e pisca sozinho.</p></div>
+  </div>
+
+  <h2>Formatos <span>verticais</span></h2>
+  <img class="formatos" src="formatos.jpg" alt="Exemplos de cortes verticais">
+
+  <h2>Como <span>instalar</span></h2>
+  <div class="passos">
+    <div class="card"><h3>Baixe</h3><p>Clique em <b>Baixar para Windows</b>.</p></div>
+    <div class="card"><h3>Abra o instalador</h3><p>Clique em <b>Avançar → Instalar</b>. O atalho aparece na Área de Trabalho.</p></div>
+    <div class="card"><h3>Corte!</h3><p>Escolha um vídeo, gere a lista de cortes e salve.</p></div>
+  </div>
+  <div class="nota">⚠️ Se o Windows mostrar <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações → Executar assim mesmo</b>. Isso aparece porque o app ainda não tem assinatura digital paga.</div>
+
+  <div class="final">
+    <a class="btn" id="btnBaixar2" href="#">⬇ Baixar o Cortador Play</a>
+    <div class="info" id="info2"></div>
+  </div>
+
+  <footer>Feito por <b>Jhow Play</b> • <a href="https://www.youtube.com/@jhowplayoficial" target="_blank">YouTube</a> •
+    Use em vídeos seus ou com permissão do dono.</footer>
+</div>
+
+<script>
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) document.body.classList.add("mobile");
+  document.getElementById("btnCompartilhar").onclick = () => {
+    const url = location.origin + location.pathname;
+    if (navigator.share) navigator.share({ title: "Cortador Play", text: "Baixar o Cortador Play no PC:", url });
+    else navigator.clipboard.writeText(url).then(() => alert("Link copiado!"));
+  };
+  const REPO = "Jhonatan-slv/cortador_play";
+  const ARQ = "Instalar_CortadorPlay.exe";
+  const linkPadrao = `https://github.com/${REPO}/releases/latest/download/${ARQ}`;
+  const btns = ["btnBaixar", "btnBaixar2", "btnAtualizar"].map(id => document.getElementById(id));
+  btns.forEach(b => b.href = linkPadrao);
+  const num = v => (v || "").replace(/^v/i, "").split(".").map(n => parseInt(n) || 0);
+  const maior = (a, b) => { a = num(a); b = num(b); for (let i = 0; i < 3; i++) { if ((a[i]||0) !== (b[i]||0)) return (a[i]||0) > (b[i]||0); } return false; };
+
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then(r => r.json()).then(d => {
+    const v = d.tag_name || "";
+    const a = (d.assets || []).find(x => x.name === ARQ);
+    if (a) btns.forEach(b => b.href = a.browser_download_url);
+    const mb = a ? ` • ${Math.round(a.size / 1048576)} MB` : "";
+    document.getElementById("info").textContent = `Versão ${v.replace(/^v/i, "")} • Windows 10 e 11 • grátis${mb}`;
+    document.getElementById("info2").textContent = `Versão ${v.replace(/^v/i, "")}${mb}`;
+    // aviso de atualização: o app abre o site com ?versao=1.4
+    const atual = new URLSearchParams(location.search).get("versao");
+    if (atual && maior(v, atual)) {
+      document.getElementById("vUser").textContent = "v" + atual.replace(/^v/i, "");
+      document.getElementById("vNova").textContent = "v" + v.replace(/^v/i, "");
+      document.getElementById("aviso").classList.add("on");
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>
