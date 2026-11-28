@@ -32,6 +32,9 @@
   .btn.amarelo { background:var(--yel); color:#1a1033; box-shadow:0 0 24px rgba(255,210,30,.5); font-size:17px; padding:12px 22px; }
   .info { margin-top:12px; color:var(--sub); font-size:14px; }
   .tela { width:100%; border-radius:18px; border:3px solid var(--cyan); box-shadow:0 0 40px rgba(0,230,255,.35); }
+  .tutorial { max-width:1100px; margin:0 auto; border-radius:18px; overflow:hidden; border:3px solid var(--pink);
+              box-shadow:0 0 40px rgba(255,60,200,.35); background:#000; }
+  .tutorial video { display:block; width:100%; height:auto; }
   h2 { font-size:32px; margin:50px 0 20px; text-align:center; }
   h2 span { color:var(--cyan); }
   .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
@@ -74,6 +77,13 @@
     </div>
     <img class="tela" src="tela.jpg" alt="Tela do Cortador Play">
   </section>
+
+  <h2 id="como-usar">Como <span>usar</span></h2>
+  <div class="tutorial">
+    <video controls preload="metadata" poster="tutorial_capa.jpg" playsinline>
+      <source src="tutorial.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <h2>O que ele <span>faz</span></h2>
   <div class="grid">
